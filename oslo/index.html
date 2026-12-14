@@ -34,6 +34,7 @@ sup a{text-decoration:none!important;color:var(--blue)!important;font-size:11px;
 .glance small{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
 @media(max-width:560px){.glance{grid-template-columns:minmax(0,1fr)}}
 .url em{font-style:normal;flex:none;font-size:10.5px;color:#a8a69f}
+@media(max-width:560px){pre.code,.formula{font-size:11.5px!important;padding:12px 13px!important}.tbl{font-size:13px}.tbl td,.tbl th{padding:7px 5px}h1{font-size:18px}}
 .formula{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chipbg);border-radius:10px;padding:14px 16px;margin:18px 0 0;overflow-x:auto;color:var(--ink)}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:22px}
 .nums div{font-size:13px;color:var(--mute);line-height:1.4}
@@ -42,7 +43,7 @@ sup a{text-decoration:none!important;color:var(--blue)!important;font-size:11px;
 .fn li+li{margin-top:8px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}.tbl th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line2)}.tbl td{padding:8px;border-bottom:1px solid var(--line2);color:var(--soft);vertical-align:top}.tbl td b{color:var(--ink);font-weight:600}.tbl td:first-child{color:var(--mute);width:1%}
 .col code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chipbg);border-radius:5px;padding:1px 5px;color:var(--ink)}
-pre.code{font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chipbg);border-radius:10px;padding:14px 16px;margin:18px 0 0;overflow-x:auto;color:var(--ink);white-space:pre}
+pre.code{overflow-wrap:anywhere;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chipbg);border-radius:10px;padding:14px 16px;margin:18px 0 0;overflow-x:auto;color:var(--ink);white-space:pre-wrap}
 pre.code+p{margin-top:14px!important}
 .steps{padding-left:20px;margin:16px 0 0;color:var(--soft)}.steps li+li{margin-top:8px}.steps b{color:var(--ink);font-weight:600}
 .carry{padding-left:18px;margin:16px 0 0;color:var(--soft)}
@@ -301,13 +302,10 @@ pre.code+p{margin-top:14px!important}
   <h2>What's in it</h2>
   <p>The skill is a folder. <code>SKILL.md</code> is the playbook; the rest is what the agent reaches for at each step.</p>
 <pre class="code">oslo/
-  SKILL.md              the playbook and the rules
-  references/           one file per step: schema, indexers, identity,
-                        fit, triggers, messages, experiments, data health
-  examples/             configs for options, perps and prediction markets
-  scripts/
-    check-message.mjs   checks a draft before it&#x27;s sent
-    fit.mjs             the fit score</pre>
+  SKILL.md       the playbook and rules
+  references/    one file per step
+  examples/      options, perps, predictions
+  scripts/       message check, fit score</pre>
   <p>Nothing about one product is hard-coded. Names, segments, triggers and message rules all come from your config.</p>
 </section>
 
@@ -421,7 +419,7 @@ FAIL No promised returns · No yields or guarantees.</pre>
 <section class="col" id="measure">
   <h2>Experiments</h2>
   <p>Before the first message goes out, the agent writes the outreach down as an experiment: who's in it, the one metric that decides it, the guardrails, and what counts as success.</p>
-  <div class="formula" style="white-space:pre;line-height:1.8">cohort     15 people across 5 segments
+  <div class="formula" style="white-space:pre-wrap;line-height:1.8">cohort     15 people across 5 segments
 metric     replies to the first message
 target     3 or more, set before starting
 guardrails nothing after the last touch; opt-outs left alone
