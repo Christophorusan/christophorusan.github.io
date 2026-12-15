@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><head><link rel="icon" href="logos/oslo.jpg"><meta charset="utf-8"><title>Oslo</title><meta name="description" content="Oslo is a skill that helps your agent find and rank potential users for your crypto protocol using onchain activity."><meta property="og:title" content="Oslo · An agent skill for crypto growth"><meta property="og:description" content="An open-source skill for your agent: a growth workspace for your crypto protocol, with a 70-wallet Hyperliquid example. npx skills add Christophorusan/skills --skill oslo"><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><link rel="icon" href="logos/oslo.jpg"><meta charset="utf-8"><title>Oslo</title><meta name="description" content="Oslo is a skill that helps your agent find new users and manage existing ones for your crypto protocol."><meta property="og:title" content="Oslo · Find and manage users for your crypto protocol"><meta property="og:description" content="Rank wallets by onchain activity, get alerts when new wallets connect and track returning users in one workspace."><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* VOICE work, a personal case study written like Benji Taylor's Agentation post
+/* Article layout
    IDEA the essay is the product tour: every demo is the real Oslo interface, rebuilt with its own CSS and run on sample data
    PICTURE browser windows holding the actual app shell (rail, chips, trigger cards, outreach drawer) with a cursor, markers and notes
    COLOUR essay: white and near-black; app windows keep Oslo's own palette (#faf9f6 ground, #2563eb, #ff5a1f, #047857)
@@ -271,48 +271,19 @@ pre.code+p{margin-top:14px!important}
 
 <main id="top">
 <link rel="stylesheet" href="showcase.css">
-<link rel="stylesheet" href="profiles.css?v=20261215">
-<script type="module" src="profiles.js?v=20261215"></script>
+<link rel="stylesheet" href="profiles.css?v=20261215b">
+<script type="module">
+  import { mountExample } from './profiles.js?v=20261215b';
+  mountExample(document.querySelector('#public-profiles'));
+</script>
 <section class="col intro-text">
   <div class="oslo-brand"><img src="logos/oslo.jpg" width="39" height="39" alt=""><h1>Oslo</h1><a href="#start">Get started ↓</a></div>
   <p class="by">15 December, 2026</p>
-  <p><b>Oslo is a skill that helps your agent find and rank potential users for your crypto protocol using onchain activity.</b></p>
-  <p>Give it a goal, like bringing back traders who went quiet. It sets up a workspace, connects your data, and shows the activity behind each match.</p>
+  <p><b>Oslo is a skill that helps your agent find new users and manage existing ones for your crypto protocol.</b></p>
+  <p>Rank wallets by onchain activity. When a new wallet connects to your app, Oslo can alert you, show its recent trades and deposits, and help your team follow up.</p>
 </section>
 <section class="wide profile-tour" id="public-profiles" aria-labelledby="public-profile-title">
-  <div class="tour-top"><h2 id="public-profile-title">A Hyperliquid example</h2><span>Public snapshot · Dec 15, 2026</span></div>
-  <div class="tour-grid">
-    <div class="tour-list" role="group" aria-label="Public profiles">
-      <button class="tour-person" type="button" aria-pressed="true">
-        <img class="tour-avatar" src="profiles/bizyugo.png" width="38" height="38" alt="">
-        <span><b>Bizyugo</b><span class="tour-venue">Hyperliquid</span></span>
-      </button>
-    </div>
-    <div class="tour-card">
-      <h3 id="tour-name">Bizyugo</h3>
-      <p class="tour-caption-inline" id="tour-detail"><a href="https://x.com/bizyugo">@bizyugo ↗</a></p>
-      <p id="tour-activity"><img class="tour-logo" src="logos/hyperliquid.webp" width="16" height="16" alt="">Arkham lists @bizyugo among the largest holders of HyperLink’s hlHYPE.</p>
-      <div class="tour-switch" role="group" aria-label="Hyperliquid goals">
-        <button type="button" data-goal-choice="exposure" aria-pressed="true">HYPE exposure</button>
-        <button type="button" data-goal-choice="active" aria-pressed="false">Active traders</button>
-        <button type="button" data-goal-choice="crossover" aria-pressed="false">Solana crossover</button>
-      </div>
-      <div role="status">
-        <p id="tour-question">Who has evidence of HYPE exposure?</p>
-        <span id="tour-status" data-match="true">Matches</span>
-        <p id="tour-reason">The indexed hlHYPE balance gives this profile exposure to HYPE.</p>
-      </div>
-      <details class="tour-evidence">
-        <summary>Open the evidence</summary>
-        <p id="tour-identity">Arkham attributes the holding to @bizyugo across its labelled wallets.</p>
-        <div id="tour-links">
-          <a href="https://arkm.com/explorer/entity/biyzugo">Arkham profile ↗</a>
-          <a href="https://arkm.com/explorer/token/hyperlink-hlhype">hlHYPE holders ↗</a>
-        </div>
-      </details>
-    </div>
-  </div>
-  <p class="tour-caption">Select a profile and a goal to see the activity behind the result. The walkthrough uses a dated snapshot of public sources.</p>
+  <noscript>Enable JavaScript to try the Hyperliquid example.</noscript>
 </section>
 <style>
 .intro-text .oslo-brand{margin-bottom:12px}.intro-text .oslo-brand h1{margin:0;font:inherit}
@@ -329,12 +300,38 @@ pre.code+p{margin-top:14px!important}
 <hr>
 <section class="col" id="start">
   <h2>Getting started</h2>
-  <p>Install the skill with Node 20 or later. Then give the setup prompt to Claude Code, Codex or another agent that supports skills.</p>
-  <div class="snippet"><div>1 &nbsp; Run in your terminal <button data-copy="install">Copy command</button></div>
-  <pre class="code" id="install">npx skills add Christophorusan/skills --skill oslo</pre></div>
-  <div class="snippet"><div>2 &nbsp; Give this to your agent <button data-copy="prompt">Copy prompt</button></div>
-  <pre class="code" id="prompt">Set up Oslo locally. Open the Hyperliquid example, show me five wallets worth reviewing and explain why. Then help me connect my own protocol.</pre></div>
-  <p>Your agent starts a local app in about a minute, with no signup and no keys. Switch between the Hyperliquid and lending examples to see how a different product and goal change the ranking. Your own workspace sits next to them, empty, until you connect your protocol.</p>
+  <p>Give this prompt to Claude Code, Codex or another coding agent on your computer. You’ll need Node 20 or later and npm.</p>
+  <div class="snippet"><div>Set up Oslo <button type="button" data-copy="prompt">Copy prompt</button></div>
+  <pre class="code" id="prompt">Install the Oslo skill from https://github.com/Christophorusan/skills/tree/oslo-users/skills/oslo. Run its scripts/launch.mjs and open the Hyperliquid example. Show me how to find users, get a new wallet alert and assign a teammate. Then help me connect my protocol.</pre></div>
+  <details><summary style="cursor:pointer">Install from your terminal</summary>
+    <div class="snippet"><div>Install the skill <button type="button" data-copy="install">Copy command</button></div>
+    <pre class="code" id="install">npx skills add https://github.com/Christophorusan/skills/tree/oslo-users/skills/oslo --skill oslo</pre></div>
+    <p>Then ask your agent to set up Oslo and open the Hyperliquid example.</p>
+  </details>
+  <p>Your agent opens a local workspace with the example above. Choose <b>Wallet rankings</b> to explore 70 sample wallets, or switch to Lending to see how the same wallets rank for a different product. The examples work without API keys.</p>
+  <p>Switch to <b>My protocol</b> to import your contacts, connect your app and set up alerts. Your own workspace starts empty.</p>
+  <script>
+  for (const button of document.querySelectorAll('#start [data-copy]')) {
+    const label = button.textContent;
+    let timer;
+    button.addEventListener('click', async () => {
+      const snippet = document.getElementById(button.dataset.copy);
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(snippet.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(snippet);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = 'Selected · copy text';
+      }
+      timer = setTimeout(() => { button.textContent = label; }, 2300);
+    });
+  }
+  </script>
 </section>
 <hr>
 <section class="wide tour">
@@ -386,8 +383,8 @@ pre.code+p{margin-top:14px!important}
 <hr>
 <section class="col" id="trig">
   <h2>Triggers</h2>
-  <p>Connect your protocol's events and choose the first action you care about, such as a trade or deposit. When Oslo sees that action from a wallet with no earlier matching activity on file, it saves the wallet in <b>New users</b> with the event, time and source.</p>
-  <p>Backfill available history first, then enable the trigger. Incoming events can arrive through a scheduled connector, a CSV import or a feed from your protocol. Each wallet gets one record per protocol.</p>
+  <p>Choose <b>Wallet connected</b> in Triggers and have your app send Oslo a successful connection event. A blockchain feed alone can’t see a wallet connect. You can also choose a first trade or deposit instead.</p>
+  <p>Import past activity first so Oslo can recognize returning wallets. When it sees a new wallet, Oslo alerts you in the open workspace and saves it in <b>New users</b>. Open the wallet to review activity from your sources, update its stage or assign a teammate. Repeat visits go on the same timeline.</p>
 </section>
 <figure class="wide app-shot tall">
   <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Oslo</span></div>
@@ -497,7 +494,7 @@ triggers:
   - { id: position_closed, kind: perp, event: close, min_notional_usd: 10000 }
   - { id: liquidated, kind: perp, event: liquidation, tone: &quot;careful, no pitch&quot; }
 first_trade: &quot;a first perp trade in the app within 14 days&quot;</pre>
-  <p>The same loop runs in push, email or in-app. The channel is the easy part; the moment and the message are what the skill is for.</p>
+  <p>Oslo shows alerts inside the workspace. Your team decides whether and how to follow up.</p>
 </section>
 
 <hr>
@@ -518,7 +515,7 @@ first_trade: &quot;a first perp trade in the app within 14 days&quot;</pre>
 <section class="col" id="now">
   <h2>For now</h2>
   <p>This is still a v1, and it's opinionated: it started as what worked for one options protocol, written down. The loop underneath (pick a goal, rank, check the evidence, measure, watch the data) fits any crypto product, and the examples show it working for perps and lending. It's open source under the MIT license: fork it, add a connector, make it yours.</p>
-<pre class="code">npx skills add Christophorusan/skills --skill oslo</pre>
+<p><a href="#start">Set up Oslo with your agent ↑</a></p>
   <span class="aside">built with Claude Code, one pull request at a time</span>
   <h2 style="margin-top:56px;font-size:14px">Footnotes</h2>
   <ol class="fn">
@@ -527,7 +524,7 @@ first_trade: &quot;a first perp trade in the app within 14 days&quot;</pre>
     <li id="fn3">Guardrails that check numbers against the data will pass a real number used the wrong way. Only a known answer catches it. <a href="#fr3">↩</a></li>
     <li id="fn4">A job that catches its own errors and keeps going looks healthy while it's broken. It takes both: steps that fail loudly, and a separate check on the data itself. <a href="#fr4">↩</a></li>
   </ol>
-  <p style="margin-top:28px;font-size:13.5px">The skill: <a href="https://github.com/Christophorusan/skills">github.com/Christophorusan/skills</a>. Every screenshot on this page is the real Oslo app on synthetic example data.</p>
+  <p style="margin-top:28px;font-size:13.5px">Explore the <a href="https://github.com/Christophorusan/skills/tree/oslo-users/skills/oslo">Oslo skill on GitHub</a>. App screenshots use synthetic data.</p>
 </section>
 </main>
 

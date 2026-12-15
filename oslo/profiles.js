@@ -100,72 +100,208 @@ const questions = {
   active: 'Who traded on Hyperliquid in the last 30 days?',
   crossover: 'Who could we review for Solana crossover?'
 };
-const tour = document.querySelector('#public-profiles');
-const list = tour.querySelector('.tour-list');
-const goals = [...tour.querySelectorAll('[data-goal-choice]')];
-let selected = profiles[0];
-let goal = 'exposure';
+// This view runs in both the installed workspace and the public article.
+export function mountExample(tour) {
+  tour.innerHTML = `
+  <div class="tour-top">
+    <h2 id="public-profile-title">A Hyperliquid example</h2>
+    <button class="tour-action" type="button" data-try>Try a wallet connection →</button>
+  </div>
+  <div data-prospects>
+  <div class="tour-grid">
+    <div class="tour-list" role="group" aria-label="Public profiles">
+    </div>
+    <div class="tour-card">
+      <h3 id="tour-name"></h3>
+      <p class="tour-caption-inline" id="tour-detail"></p>
+      <p id="tour-activity"></p>
+      <div class="tour-switch" role="group" aria-label="Hyperliquid goals">
+        <button type="button" data-goal-choice="exposure" aria-pressed="true">HYPE exposure</button>
+        <button type="button" data-goal-choice="active" aria-pressed="false">Active traders</button>
+        <button type="button" data-goal-choice="crossover" aria-pressed="false">Solana crossover</button>
+      </div>
+      <div role="status">
+        <p id="tour-question"></p>
+        <span id="tour-status" data-match="true"></span>
+        <p id="tour-reason"></p>
+      </div>
+      <details class="tour-evidence">
+        <summary>Open the evidence</summary>
+        <p id="tour-identity"></p>
+        <div id="tour-links"></div>
+      </details>
+    </div>
+  </div>
+    <p class="tour-caption">Choose a profile and a goal to see why they match. Public sources from December 15, 2026.</p>
+  </div>
+  <div data-example hidden>
+    <div data-alert role="status"></div>
+    <div class="tour-grid">
+      <div class="tour-wallet">
+        <span class="tour-kicker">New users · 1</span>
+        <h3>0x71c4…a93e</h3>
+        <p class="tour-caption-inline">Sample wallet</p>
+        <label>Stage<select data-stage-choice><option>Prospect</option><option>Contacted</option><option>Replied</option><option>Customer</option></select></label>
+        <label>Assigned to<select data-owner-choice><option>Unassigned</option><option>Alex</option><option>Sam</option></select></label>
+      </div>
+      <div class="tour-card">
+        <h3 tabindex="-1" data-activity-title>Wallet activity</h3>
+        <div data-timeline></div>
+        <div class="tour-switch">
+          <button type="button" data-trade>Simulate first trade</button>
+          <button type="button" data-return>Reconnect wallet</button>
+        </div>
+        <p class="tour-caption-inline" role="status" data-outcome></p>
+      </div>
+    </div>
+    <p class="tour-caption">Simulated events and assignments stay in this example. No wallet or sign-in needed.</p>
+  </div>`;
+  setupConnection(tour);
+  const list = tour.querySelector('.tour-list');
+  const goals = [...tour.querySelectorAll('[data-goal-choice]')];
+  let selected = profiles[0];
+  let goal = 'exposure';
 
-function image(file, className) {
-  const img = document.createElement('img');
-  img.src = file;
-  img.className = className;
-  img.alt = '';
-  return img;
-}
-const people = profiles.map(profile => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'tour-person';
-  button.dataset.profile = profile.id;
-  const photo = profile.avatar ? image('profiles/' + profile.avatar, 'tour-avatar') : document.createElement('span');
-  if (!profile.avatar) {
-    photo.className = 'tour-avatar tour-initials';
-    photo.textContent = profile.initials;
-    photo.setAttribute('aria-hidden', 'true');
+  function image(file, className) {
+    const img = document.createElement('img');
+    img.src = file;
+    img.className = className;
+    img.alt = '';
+    return img;
   }
-  const text = document.createElement('span');
-  const name = document.createElement('b');
-  name.textContent = profile.name;
-  const group = document.createElement('span');
-  group.className = 'tour-venue';
-  group.textContent = profile.group;
-  text.append(name, group);
-  button.append(photo, text);
-  button.addEventListener('click', () => {
-    selected = profile;
+  const people = profiles.map(profile => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tour-person';
+    button.dataset.profile = profile.id;
+    const photo = profile.avatar ? image('profiles/' + profile.avatar, 'tour-avatar') : document.createElement('span');
+    if (!profile.avatar) {
+      photo.className = 'tour-avatar tour-initials';
+      photo.textContent = profile.initials;
+      photo.setAttribute('aria-hidden', 'true');
+    }
+    const text = document.createElement('span');
+    const name = document.createElement('b');
+    name.textContent = profile.name;
+    const group = document.createElement('span');
+    group.className = 'tour-venue';
+    group.textContent = profile.group;
+    text.append(name, group);
+    button.append(photo, text);
+    button.addEventListener('click', () => {
+      selected = profile;
+      render();
+    });
+    return button;
+  });
+  list.replaceChildren(...people);
+
+  function sourceLink(label, url) {
+    const link = document.createElement('a');
+    link.textContent = label + ' ↗';
+    link.href = url;
+    return link;
+  }
+  function render() {
+    const [status, reason] = selected.results[goal];
+    for (const button of people) button.setAttribute('aria-pressed', String(button.dataset.profile === selected.id));
+    for (const button of goals) button.setAttribute('aria-pressed', String(button.dataset.goalChoice === goal));
+    tour.querySelector('#tour-name').textContent = selected.name;
+    const detail = tour.querySelector('#tour-detail');
+    detail.replaceChildren(selected.handle ? sourceLink('@' + selected.handle, 'https://x.com/' + selected.handle) : selected.group);
+    if (selected.handleStatus) detail.append(' · ' + selected.handleStatus);
+    tour.querySelector('#tour-activity').replaceChildren(image('logos/' + selected.mark, 'tour-logo'), selected.activity);
+    tour.querySelector('#tour-question').textContent = questions[goal];
+    const badge = tour.querySelector('#tour-status');
+    badge.textContent = status;
+    badge.dataset.match = String(status === 'Matches');
+    tour.querySelector('#tour-reason').textContent = reason;
+    tour.querySelector('#tour-identity').textContent = selected.identity;
+    tour.querySelector('#tour-links').replaceChildren(...selected.sources.map(([label, url]) => sourceLink(label, url)));
+  }
+  for (const button of goals) button.addEventListener('click', () => {
+    goal = button.dataset.goalChoice;
     render();
   });
-  return button;
-});
-list.replaceChildren(...people);
-
-function sourceLink(label, url) {
-  const link = document.createElement('a');
-  link.textContent = label + ' ↗';
-  link.href = url;
-  return link;
-}
-function render() {
-  const [status, reason] = selected.results[goal];
-  for (const button of people) button.setAttribute('aria-pressed', String(button.dataset.profile === selected.id));
-  for (const button of goals) button.setAttribute('aria-pressed', String(button.dataset.goalChoice === goal));
-  tour.querySelector('#tour-name').textContent = selected.name;
-  const detail = tour.querySelector('#tour-detail');
-  detail.replaceChildren(selected.handle ? sourceLink('@' + selected.handle, 'https://x.com/' + selected.handle) : selected.group);
-  if (selected.handleStatus) detail.append(' · ' + selected.handleStatus);
-  tour.querySelector('#tour-activity').replaceChildren(image('logos/' + selected.mark, 'tour-logo'), selected.activity);
-  tour.querySelector('#tour-question').textContent = questions[goal];
-  const badge = tour.querySelector('#tour-status');
-  badge.textContent = status;
-  badge.dataset.match = String(status === 'Matches');
-  tour.querySelector('#tour-reason').textContent = reason;
-  tour.querySelector('#tour-identity').textContent = selected.identity;
-  tour.querySelector('#tour-links').replaceChildren(...selected.sources.map(([label, url]) => sourceLink(label, url)));
-}
-for (const button of goals) button.addEventListener('click', () => {
-  goal = button.dataset.goalChoice;
   render();
-});
-render();
+}
 
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+// Incoming values include user-defined event types and venues. Render as plain text.
+export function renderActivity(container, events) {
+  const list = element('ol', '', 'oslo-activity');
+  for (const e of events) {
+    const item = element('li', '');
+    const kind = e.kind.replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());
+    const value = e.usd == null || e.kind === 'wallet_connected' ? '' :
+      Number(e.usd).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2, minimumFractionDigits: 0 });
+    const date = e.relativeTime || new Date(e.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    item.append(element('b', [kind, e.asset, value].filter(Boolean).join(' · ')),
+      element('span', [e.venue, date, e.source].filter(Boolean).join(' · ')));
+    list.append(item);
+  }
+  container.replaceChildren(list);
+}
+
+export function renderNotice(container, title, detail, action, onOpen, onDismiss) {
+  const bar = element('div', '', 'oslo-notice');
+  const text = element('div', '');
+  text.append(element('b', title), element('span', detail));
+  bar.append(text);
+  function button(label, callback) {
+    const btn = element('button', label);
+    btn.type = 'button';
+    btn.onclick = callback;
+    bar.append(btn);
+    return btn;
+  }
+  if (onOpen) button(action, onOpen);
+  if (onDismiss) button('×', onDismiss).setAttribute('aria-label', 'Dismiss notification');
+  container.replaceChildren(bar);
+}
+
+function setupConnection(tour) {
+  const get = selector => tour.querySelector(selector);
+  const example = get('[data-example]');
+  const tryButton = get('[data-try]');
+  const outcome = get('[data-outcome]');
+  const events = [
+    { kind: 'wallet_connected', venue: 'Hyperliquid', relativeTime: 'Just now', source: 'App event' },
+    { kind: 'deposit', venue: 'Aave', asset: 'USDC', usd: 2400, relativeTime: '2 days ago', source: 'Onchain' },
+    { kind: 'swap', venue: 'Uniswap', asset: 'ETH', usd: 860, relativeTime: '6 days ago', source: 'Onchain' }
+  ];
+  const timeline = () => renderActivity(get('[data-timeline]'), events);
+  const alert = get('[data-alert]');
+  timeline();
+  tryButton.onclick = () => {
+    example.hidden = !example.hidden;
+    get('[data-prospects]').hidden = !example.hidden;
+    tryButton.textContent = example.hidden ? 'Try a wallet connection →' : '← Find users';
+    if (!example.hidden && !alert.childElementCount) {
+      renderNotice(alert, 'New wallet connected', '0x71c4…a93e · Hyperliquid · Simulation');
+      outcome.textContent = 'Oslo saved this wallet in New users. Assign a teammate or try another event.';
+    }
+  };
+  function record(kind) {
+    events.filter(e => e.relativeTime === 'Just now').forEach(e => { e.relativeTime = 'Moments ago'; });
+    const trade = kind === 'trade';
+    events.unshift({kind, venue: 'Hyperliquid', relativeTime: 'Just now',
+      ...(trade ? { asset: 'HYPE', usd: 500, source: 'Onchain' } : { source: 'App event' }) });
+    timeline();
+    get(trade ? '[data-trade]' : '[data-return]').disabled = true;
+    renderNotice(alert, trade ? 'First trade recorded' : 'Returning wallet', '0x71c4…a93e · Hyperliquid · Simulation');
+    outcome.textContent = trade ? 'The trade appears on the same wallet. Its stage and teammate stay as you set them.' :
+      'Oslo recognized this wallet. One record, no second new-user alert.';
+  }
+  get('[data-trade]').onclick = () => record('trade');
+  get('[data-return]').onclick = () => record('wallet_connected');
+  example.onchange = () => {
+    outcome.textContent = 'Saved in this example · ' + get('[data-stage-choice]').value + ' · ' + get('[data-owner-choice]').value;
+  };
+}
