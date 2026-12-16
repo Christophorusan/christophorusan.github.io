@@ -1,5 +1,5 @@
 
-const profiles = [
+export const profiles = [
   {
     id: 'bizyugo', name: 'Bizyugo', handle: 'bizyugo', avatar: 'bizyugo.png',
     group: 'Hyperliquid', mark: 'hyperliquid.webp',
@@ -101,7 +101,7 @@ const questions = {
   crossover: 'Who could we review for Solana crossover?'
 };
 // This view runs in both the installed workspace and the public article.
-export function mountExample(tour) {
+export function mountExample(tour, { profile, initialGoal = 'exposure', connection = false, onBack } = {}) {
   tour.innerHTML = `
   <div class="tour-top">
     <h2 id="public-profile-title">A Hyperliquid example</h2>
@@ -157,10 +157,17 @@ export function mountExample(tour) {
     <p class="tour-caption">Simulated events and assignments stay in this example. No wallet or sign-in needed.</p>
   </div>`;
   setupConnection(tour);
+  if (onBack) {
+    const button = tour.querySelector('[data-try]');
+    if (connection) button.click();
+    button.textContent = '← Back';
+    button.onclick = onBack;
+    tour.querySelector('.tour-top h2').textContent = connection ? 'New users' : 'Profile activity';
+  }
   const list = tour.querySelector('.tour-list');
   const goals = [...tour.querySelectorAll('[data-goal-choice]')];
-  let selected = profiles[0];
-  let goal = 'exposure';
+  let selected = profiles.find(p => p.id === profile) || profiles[0];
+  let goal = initialGoal;
 
   function image(file, className) {
     const img = document.createElement('img');
