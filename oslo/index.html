@@ -271,18 +271,20 @@ pre.code+p{margin-top:14px!important}
 
 <main id="top">
 <link rel="stylesheet" href="showcase.css">
-<link rel="stylesheet" href="profiles.css?v=20261215b">
+<link rel="stylesheet" href="profiles.css?v=20261215c">
+<link rel="stylesheet" href="workspace.css?v=20261215c">
 <script type="module">
-  import { mountExample } from './profiles.js?v=20261215b';
-  mountExample(document.querySelector('#public-profiles'));
+  import { mountWorkspace } from './workspace.js?v=20261215c';
+  mountWorkspace(document.querySelector('#public-profiles'));
 </script>
 <section class="col intro-text">
   <div class="oslo-brand"><img src="logos/oslo.jpg" width="39" height="39" alt=""><h1>Oslo</h1><a href="#start">Get started ↓</a></div>
   <p class="by">15 December, 2026</p>
   <p><b>Oslo is a skill that helps your agent find new users and manage existing ones for your crypto protocol.</b></p>
-  <p>Rank wallets by onchain activity. When a new wallet connects to your app, Oslo can alert you, show its recent trades and deposits, and help your team follow up.</p>
+  <p>Start with the Hyperliquid example below. Add the profiles and activity widgets your team needs, make channels such as “Active traders” or “HYPE exposure,” then connect your own protocol to build a workspace around its users.</p>
+  <p>When a new wallet connects, Oslo can save it, show its activity and suggest a useful next step for your team.</p>
 </section>
-<section class="wide profile-tour" id="public-profiles" aria-labelledby="public-profile-title">
+<section class="wide" id="public-profiles" aria-label="Interactive Hyperliquid workspace">
   <noscript>Enable JavaScript to try the Hyperliquid example.</noscript>
 </section>
 <style>
