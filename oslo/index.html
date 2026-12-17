@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #83
 figure{margin:26px auto 0}
 figcaption{font-size:13.5px;text-align:center;color:var(--mute);margin:10px auto 0;max-width:590px;line-height:1.5}
 img{display:block;max-width:100%;height:auto}
-.tour,.shot{background:#191a1d;border-radius:14px;overflow:hidden;border:1px solid #3a3b41;box-shadow:0 12px 38px #0002}
+.tour,.shot{background:#191a1d;border-radius:16px;overflow:hidden;border:1px solid #3a3b41;box-shadow:inset 0 1px 0 #ffffff0f,0 0 0 1px #00000040,0 28px 70px -24px #000c,0 0 90px -30px #cec4ff2e}
 .viewport{overflow:hidden;max-height:clamp(395px,59vh,574px)}
 .scene{position:relative;aspect-ratio:1230/882;transform:translateY(var(--dy,0))}
 .scene img,.shot img{width:100%;display:block}
@@ -80,11 +80,14 @@ body{padding-top:32px}.lead{font-size:19px}hr{margin:34px auto}
 #public-profiles .tour-person{text-align:left}
 #public-profiles .tour-top{padding:14px 18px}
 #public-profiles .tour-caption{padding:12px 18px}
-#operator .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#operator .controls{display:flex;flex-wrap:wrap;gap:7px;background:none;border:0;padding:0;min-height:0}
+#operator .controls button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:7px 15px;transition:background .15s,color .15s,border-color .15s}
+#operator .controls button:hover{color:var(--ink);border-color:#55565f;filter:none}
+#operator .controls button[aria-pressed=true]{background:var(--lav);border-color:var(--lav);color:#1b1826;font-weight:570}
 @media(max-width:690px){
  .shot{max-width:390px;margin-inline:auto}
- #operator .controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
- #operator .controls button{padding-inline:4px}
+ #operator .controls{gap:6px}
+ #operator .controls button{padding:7px 12px}
 }
 .aud{margin:26px auto 34px;background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;font-size:14px;font-variant-numeric:tabular-nums}
 .aud header,.aud footer,.aud .period{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -133,11 +136,22 @@ body{padding-top:32px}.lead{font-size:19px}hr{margin:34px auto}
 .lesson h3{font-size:17px;margin:10px 0}
 .lesson label{display:flex;justify-content:space-between}
 .lesson output{color:var(--lav);font-weight:600}
-.lesson input{accent-color:var(--lav);width:100%;margin:16px 0}
+.lesson input{accent-color:var(--lav);width:100%;margin:0}
+.range{position:relative;margin:30px 0 16px}
+.range .tick{position:absolute;bottom:calc(100% + 2px);transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap;pointer-events:none}
+.range .tick::after{content:"";display:block;width:2px;height:7px;margin:2px auto 0;border-radius:2px;background:var(--yellow)}
 .lesson .miniLine{padding:12px 0;flex-wrap:wrap}
-#decision{margin:4px 0 14px;color:var(--mint)}
+#decision{display:inline-flex;align-items:center;gap:8px;margin:6px 0 14px;padding:5px 11px;border-radius:999px;font-size:13px;color:var(--mint);background:#83e8be1a;border:1px solid #83e8be40}
+#decision::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#decision.off{color:var(--soft);background:#ffffff0a;border-color:var(--line)}
+#decision.dup{color:var(--yellow);background:#ffd23f14;border-color:#ffd23f40}
 #priority p{margin:10px 0 15px}
 #priority .miniLine:first-of-type b{color:var(--mint)}
+#priority .miniLine{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:7px}
+#priority .miniLine i{grid-column:1/-1;height:4px;border-radius:4px;background:#ffffff14;overflow:hidden}
+#priority .miniLine i::before{content:"";display:block;height:100%;width:var(--w);border-radius:4px;background:var(--lav);transition:width .35s}
+#priority .miniLine:first-of-type i::before{background:var(--mint)}
+@media(prefers-reduced-motion:reduce){#priority .miniLine i::before{transition:none}}
 </style>
 <link rel="stylesheet" href="followups.css">
 </head>
@@ -365,7 +379,7 @@ mountExample(document.querySelector('#public-profiles'), {hyperliquidOnly:true,p
 
 <div class="lesson" id="threshold"><small>Hyperliquid · Simulated rule</small><h3>Flag large BTC perp trades</h3>
 <label for="minimum">Minimum trade size <output id="limitText" for="minimum"></output></label>
-<input id="minimum" type="range" min="50000" max="500000" step="50000" value="100000">
+<div class="range"><span class="tick" style="left:calc(8px + (100% - 16px) * 0.3333)">Lyra · $200k</span><input id="minimum" type="range" min="50000" max="500000" step="50000" value="100000"></div>
 <div class="miniLine"><span>Lyra Delta · BTC-PERP</span><b>$200,000</b></div>
 <div role="status" id="decision" aria-live="polite"></div>
 <button id="retry" class="copy">Replay the same trade</button></div>
@@ -620,7 +634,8 @@ function testFill(repeated){
  const pass=fill.usd>=threshold;
  const duplicate=alerts.has(fill.id);
  if(pass) alerts.add(fill.id);
- decision.style.color=pass?'var(--mint)':'var(--soft)';
+ decision.classList.toggle('off',!pass);
+ decision.classList.toggle('dup',pass&&duplicate);
  decision.textContent=!pass?'Below the minimum. No alert.':duplicate?'Same event ID. The original alert stays and no duplicate is added.':'Matches · One example alert in # Trades.';
 }
 minimum.oninput=()=>testFill(false);
@@ -637,7 +652,7 @@ function compare(i){
  const [name,event,why,unit]=models[i];
  choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  const sorted=accounts.slice().sort((a,b)=>b[i+1]-a[i+1]);
- $('#priority').innerHTML=`<h3>${name} · ${event}</h3><p>${why}</p>`+sorted.map((a,j)=>`<div class="miniLine"><b>${j+1}. ${a[0]}</b><span>${a[i+1]} ${a[i+1]===1?unit.slice(0,-1):unit}</span></div>`).join('');
+ $('#priority').innerHTML=`<h3>${name} · ${event}</h3><p>${why}</p>`+sorted.map((a,j)=>`<div class="miniLine"><b>${j+1}. ${a[0]}</b><span>${a[i+1]} ${a[i+1]===1?unit.slice(0,-1):unit}</span><i style="--w:${Math.round(100*a[i+1]/sorted[0][i+1])}%"></i></div>`).join('');
 }
 choices.forEach((b,i)=>b.onclick=()=>compare(i));
 compare(0);
