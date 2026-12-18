@@ -172,65 +172,59 @@ body{padding-top:32px}.lead{font-size:19px}hr{margin:34px auto}
 <nav class="toc" aria-label="Sections">
  <a href="#top">Oslo</a>
 <a href="#start"><span>01</span>Getting started</a>
-<a href="#get"><span>02</span>What you get</a>
-<a href="#setup"><span>03</span>Setting up your workspace</a>
-<a href="#data"><span>04</span>Your data and integrations</a>
-<a href="#find"><span>05</span>Explore and discover</a>
-<a href="#people"><span>06</span>Customers and companies</a>
-<a href="#rank"><span>07</span>Audiences and ranking</a>
-<a href="#trig"><span>08</span>Channels and signals</a>
-<a href="#draft"><span>09</span>Outreach and relationships</a>
-<a href="#measure"><span>10</span>Marketing and analytics</a>
-<a href="#competition"><span>11</span>Understanding competitors</a>
-<a href="#team"><span>12</span>Working with your team</a>
-<a href="#agent"><span>13</span>Working with AI agents</a>
-<a href="#fit"><span>14</span>Making Oslo yours</a>
-<a href="#privacy"><span>15</span>Data ownership and privacy</a>
-<a href="#inside"><span>16</span>How it works</a>
-<a href="#limits"><span>17</span>Limitations</a>
-<a href="#now"><span>18</span>For now</a></nav><main id="top">
+<a href="#try"><span>02</span>See it working</a>
+<a href="#pieces"><span>03</span>Three pieces</a>
+<a href="#get"><span>04</span>What you get</a>
+<a href="#setup"><span>05</span>Setting up your workspace</a>
+<a href="#data"><span>06</span>Your data and integrations</a>
+<a href="#find"><span>07</span>Explore and discover</a>
+<a href="#people"><span>08</span>Customers and companies</a>
+<a href="#rank"><span>09</span>Audiences and ranking</a>
+<a href="#trig"><span>10</span>Channels and signals</a>
+<a href="#draft"><span>11</span>Outreach and relationships</a>
+<a href="#measure"><span>12</span>Marketing and analytics</a>
+<a href="#competition"><span>13</span>Understanding competitors</a>
+<a href="#team"><span>14</span>Working with your team</a>
+<a href="#agent"><span>15</span>Working with AI agents</a>
+<a href="#fit"><span>16</span>Making Oslo yours</a>
+<a href="#privacy"><span>17</span>Data ownership and privacy</a>
+<a href="#inside"><span>18</span>How it works</a>
+<a href="#limits"><span>19</span>Limitations</a>
+<a href="#now"><span>20</span>For now</a></nav><main id="top">
 <header class="brand"><img src="logos/oslo.jpg" width="36" height="36" alt=""><h1>Oslo</h1><a href="#start">Set up Oslo ↓</a></header>
 <section class="col"><p class="lead"><b>Oslo is a skill that helps your agent build and run a growth workspace for your company.</b></p>
 <p>Tell your agent what your company does. It sets up Oslo around your products, connects your data and helps you understand your customers, competitors and what's driving growth. The workspace is yours to run and change.</p></section>
-<div class="intro" role="img" aria-label="An agent sets up a workspace with a first trade rule. A sample BTC trade goes to the Trades channel.">
-<div class="scene"><aside><b>Hyperliquid</b><small>Example workspace</small><br>Explore<br><br><small>CHANNELS</small><strong># Trades</strong># Deposits<br># Analytics</aside>
-<div class="stream"><b># Trades</b><div class="rule">✓　First trade rule saved</div><div class="fill"><small>FIRST OBSERVED TRADE　·　EXAMPLE</small><h3>$200,000 <span>BTC-PERP</span></h3>0xfacade…acad · No owner</div></div></div>
-<div class="helper"><i>✳</i> Agent · Trades configured</div></div>
+<iframe class="intro kit-frame" name="oslo-hero" title="Fictional Hyperliquid trades with a first trade alert" tabindex="-1" sandbox="allow-scripts" src="kit.html"></iframe>
+<div class="col kit-jump"><a href="#try">See the stats ↓</a></div>
 <style>
-.intro{position:relative;overflow:hidden;border:1px solid #38393d;background:#1d1e22;border-radius:19px;margin:38px auto 52px;font:14px/2 system-ui;color:#d7d7df}
-.intro .scene{aspect-ratio:auto;display:grid;grid-template-columns:28% 1fr;min-height:310px;animation:enter 1s 1s backwards}
-.scene aside{padding:24px;background:#17181b;border-right:1px solid #303137}
-.scene small{display:block;color:#acacbb;font-size:11px}
-.scene strong{display:block;background:#2a2b31;margin:4px -9px;padding-left:9px;border-left:3px solid #ffd23f;border-radius:7px}
-.stream{padding:24px}.stream>b{font-size:20px;color:white}
-.rule{color:#82e4bf;margin:24px 0 10px;animation:enter .55s 2s backwards}
-.fill{padding:16px;background:#26272e;border-radius:12px;animation:enter .65s 2.7s backwards}
-.fill h3{font-size:24px;margin:0;color:#fff}.fill span{font-size:13px;color:#acbfff}
-.helper{position:absolute;bottom:12px;right:16px;border-radius:24px;background:#e9e6ff;color:#1c1928;padding:4px 14px;font-weight:600;animation:shrink 1.1s .5s backwards}
-.helper i{font-style:normal;color:#7351db;font-size:18px;vertical-align:middle}
-@keyframes enter{from{opacity:0;transform:translateY(10px)}}
-@keyframes shrink{from{right:50%;bottom:50%;transform:translate(50%,50%) scale(1.15)}}
+.kit-frame{display:block;width:100%;height:685px;border:1px solid #38393d;border-radius:18px;background:#1b1c1f}
+.intro.kit-frame{pointer-events:none;height:336px;margin:34px auto 14px}
+.kit-jump{font-size:14px;margin-bottom:36px;text-align:center}
+.kit-jump a{color:var(--lav)}
+#playground{scroll-margin-top:18px}
+.kit-frame[name=oslo-guide]{height:615px}
+@media(max-width:720px){.kit-frame[name=oslo-guide]{height:735px}.kit-frame{height:760px}.intro.kit-frame{height:370px}}
 .stages b{display:inline-block;background:#aca3f3;border-radius:20px;padding:3px 10px;font-size:13px;color:#131317;margin:4px 0}.stages b:nth-child(2){background:#89baff}.stages b:nth-child(3){background:#ffd23f}.stages b:nth-child(4){background:#fddde0}.stages b:last-child{background:#83e8be}
-@media(max-width:590px){.scene{grid-template-columns:34% 1fr;font-size:11px}.scene aside,.stream,.fill{padding:10px}.scene small{font-size:9px}.fill h3{font-size:18px}.helper{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.intro *{animation:none!important}}
 </style><details class="col chapters"><summary>In this guide</summary><a href="#start"><span>01</span>Getting started</a>
-<a href="#get"><span>02</span>What you get</a>
-<a href="#setup"><span>03</span>Setting up your workspace</a>
-<a href="#data"><span>04</span>Your data and integrations</a>
-<a href="#find"><span>05</span>Explore and discover</a>
-<a href="#people"><span>06</span>Customers and companies</a>
-<a href="#rank"><span>07</span>Audiences and ranking</a>
-<a href="#trig"><span>08</span>Channels and signals</a>
-<a href="#draft"><span>09</span>Outreach and relationships</a>
-<a href="#measure"><span>10</span>Marketing and analytics</a>
-<a href="#competition"><span>11</span>Understanding competitors</a>
-<a href="#team"><span>12</span>Working with your team</a>
-<a href="#agent"><span>13</span>Working with AI agents</a>
-<a href="#fit"><span>14</span>Making Oslo yours</a>
-<a href="#privacy"><span>15</span>Data ownership and privacy</a>
-<a href="#inside"><span>16</span>How it works</a>
-<a href="#limits"><span>17</span>Limitations</a>
-<a href="#now"><span>18</span>For now</a></details><section class="col" id="start"><h2>Getting started</h2>
+<a href="#try"><span>02</span>See it working</a>
+<a href="#pieces"><span>03</span>Three pieces</a>
+<a href="#get"><span>04</span>What you get</a>
+<a href="#setup"><span>05</span>Setting up your workspace</a>
+<a href="#data"><span>06</span>Your data and integrations</a>
+<a href="#find"><span>07</span>Explore and discover</a>
+<a href="#people"><span>08</span>Customers and companies</a>
+<a href="#rank"><span>09</span>Audiences and ranking</a>
+<a href="#trig"><span>10</span>Channels and signals</a>
+<a href="#draft"><span>11</span>Outreach and relationships</a>
+<a href="#measure"><span>12</span>Marketing and analytics</a>
+<a href="#competition"><span>13</span>Understanding competitors</a>
+<a href="#team"><span>14</span>Working with your team</a>
+<a href="#agent"><span>15</span>Working with AI agents</a>
+<a href="#fit"><span>16</span>Making Oslo yours</a>
+<a href="#privacy"><span>17</span>Data ownership and privacy</a>
+<a href="#inside"><span>18</span>How it works</a>
+<a href="#limits"><span>19</span>Limitations</a>
+<a href="#now"><span>20</span>For now</a></details><section class="col" id="start"><h2>Getting started</h2>
 <p id="setupIntro">Paste this link into a coding agent like Codex or Claude Code.</p>
 <noscript><p><a href="./setup.md">Open the agent setup instructions</a></p></noscript>
 <p id="offlineIntro" hidden><a href="Oslo-Crypto.zip" download="Oslo-Crypto.zip">Download the Oslo skill ↓</a> and open the extracted folder in Codex or Claude Code.</p>
@@ -245,6 +239,19 @@ body{padding-top:32px}.lead{font-size:19px}hr{margin:34px auto}
 <p>Your agent checks the download and opens Oslo in your browser. You’ll need a coding agent with terminal access on your computer, Node.js 20 or newer and npm. A regular chat can explain the process. Installation requires access to your machine.</p>
 <p>A fresh workspace starts empty. The examples below show what you can build once you connect your own data.</p></section>
 
+<hr>
+<section class="col" id="try"><h2>See it working</h2>
+<p>This is a fictional Hyperliquid team one week in. The numbers at the top are trade volume, active accounts and trades. Select a bar to open the account behind it: its trades, its profile and who on the team looks after it.</p>
+<p>Switch products to see the same workspace for an exchange or a lending protocol. Open <b>Components</b> for the parts your agent reuses, or <b>Rules</b> for how the setup changes with the product.</p></section>
+<figure id="playground"><iframe class="kit-frame" name="oslo-playground" title="Oslo UI kit and product examples" sandbox="allow-scripts" src="kit.html"></iframe><figcaption>Fictional accounts and activity. Your workspace starts empty. <a href="kit.html" target="_blank" rel="noopener">Open playground ↗</a> · <a href="Oslo-UI-Kit.zip" download="Oslo-UI-Kit.zip">Download UI kit</a></figcaption></figure>
+<hr>
+<section class="col" id="pieces"><h2>Three pieces</h2>
+<p>Oslo is three pieces that work together.</p>
+<ul>
+ <li><b>The skill.</b> Instructions your agent reads. It picks the example closest to your product, builds from it, then checks the running app to confirm each step worked.</li>
+ <li><b>The kit.</b> The reusable parts: colours, type, cards, buttons, tables and charts. The example above and your own workspace use the same kit, so what you see here is what you get. <a href="Oslo-UI-Kit.zip" download="Oslo-UI-Kit.zip">Download the kit</a>.</li>
+ <li><b>This page.</b> You open it, look at the examples and give your agent one link. Everything else happens on your computer.</li>
+</ul></section>
 <hr>
 <section class="col" id="get"><h2>What you get</h2>
 <p>Imagine you work on growth at Hyperliquid. You want to find trading partners, see which wallets made a first trade and know who owes someone a reply. Here’s how those tasks fit together.</p></section>
@@ -302,7 +309,7 @@ body{padding-top:32px}.lead{font-size:19px}hr{margin:34px auto}
 <section class="col" id="setup"><h2>Setting up your workspace</h2>
 <p>Keep Oslo open next to your agent. Start with one product and one question. For a perps exchange, when does someone become a user? A deposit shows intent. A filled order shows they traded.</p>
 <p>Confirm the product and event with your agent. It saves the workspace and opens the guide. Pick storage, preview contacts, organize your audience and verify one real event. You can pause agent navigation from the sidebar and come back later.</p></section>
-<figure><picture class="shot"><source media="(max-width:690px)" srcset="shots/phone-guide.png" width="390" height="1248"><img src="shots/guide.png" width="1230" height="882" alt="Setup guide" loading="lazy"></picture><figcaption>The setup guide tracks progress as you go. Example data.</figcaption></figure>
+<figure><iframe class="kit-frame" name="oslo-guide" title="Explore a fictional setup guide" sandbox="allow-scripts" src="kit.html"></iframe><figcaption>Open a step to see what your agent checks. This example uses fictional data.</figcaption></figure>
 <hr>
 <section class="col" id="data"><h2>Your data and integrations</h2>
 <p>Start with an approved export or a read-only source. Your agent should explain what each integration adds, what it costs and which permissions it needs. You decide what to connect.</p>
@@ -383,7 +390,9 @@ mountExample(document.querySelector('#public-profiles'), {hyperliquidOnly:true,p
 
 <hr>
 <section class="col" id="fit"><h2>Making Oslo yours</h2>
-<p>Start with a channel for your most important product. For Perps that might mean traders who stopped trading. For Spot, look for repeat swaps. Prediction Markets and HyperEVM need their own event definitions and sources. Your agent can extend the starter when a view is missing.</p></section>
+<p>A trading team might watch first fills above $100,000. An exchange might care about a second swap. A lending team might want to know who borrowed again.</p>
+<p>Switch products in the <a href="#playground">example near the top</a> to see how the same workspace changes for each one.</p></section>
+
 
 <hr>
 <section class="col" id="privacy"><h2>Data ownership and privacy</h2>

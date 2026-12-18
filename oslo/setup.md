@@ -4,6 +4,8 @@ This link installs a skill and a private browser workspace for crypto teams. The
 
 If the user sent only this link, offer to set up Oslo on their computer and confirm intent before executing downloaded code. For an explicit setup request, proceed within the user's permissions. For questions or review, answer without installing.
 
+When customizing, follow references/design.md in the installed skill. Use the shared UI kit and keep fictional examples in the playground. Adapt every task to the product and the current setup step. Ask for missing definitions one at a time and check the outcome against the source.
+
 ## What running it does
 
 Tell the user this in a few lines when you ask for their go-ahead, so one yes is enough:
@@ -23,4 +25,4 @@ Tell the user this in a few lines when you ask for their go-ahead, so one yes is
 5. Guide the user through storage, workspace identity, importing contacts, audiences, protocol events and team access. Use the verified next step after each change. Ask one relevant question at a time. Never request credentials in chat.
 6. `handoff.mjs check` lists each unfinished step with the exact command that finishes it. The agent commands are `contacts <csv>` and `events <json>` (preview first, then `--apply <review>`), `organize`, `priority <factors>`, `group <field[:value]> "<name>"`, `alerts <ids>` and `finish`. Owners who aren't on the team yet and opt-outs written in a stage or note show up as warnings in the preview; only blocking rows stop an import.
 
-SHA-256: 2e87ec0d25e8411497b7868345060236df208e7072bd09401bd4fb6aef1db915
+SHA-256: 8b0809175f257ab0f3d377eed386d2734233545b74d87d8f37e4873bdd320030
